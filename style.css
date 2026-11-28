@@ -1,0 +1,339 @@
+
+/* Basic Page Styling */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fffaf5;
+    color: #292524;
+    line-height: 1.6;
+}
+
+/* Header: Flexbox */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 5%;
+    background: white;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: #d94824;
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #f3a712;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.navigation a {
+    color: #44403c;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.navigation a:hover {
+    color: #d94824;
+}
+
+.header-button,
+.primary-button {
+    display: inline-block;
+    background: #d94824;
+    color: white;
+    text-decoration: none;
+    padding: 0.7rem 1.1rem;
+    border-radius: 0.6rem;
+    font-weight: 700;
+}
+
+.header-button:hover,
+.primary-button:hover {
+    background: #ad3217;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 4rem 8%;
+    background: #ffeddd;
+}
+
+.hero-content {
+    max-width: 36rem;
+}
+
+.eyebrow {
+    color: #d94824;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.1;
+    margin: 0.7rem 0 1rem;
+}
+
+.hero-content > p:not(.eyebrow) {
+    margin-bottom: 1.5rem;
+    color: #57534e;
+}
+
+.hero-art {
+    display: grid;
+    place-items: center;
+    width: 14rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fffaf5;
+    font-size: 7rem;
+}
+
+/* General Sections */
+.section {
+    padding: 3.5rem 6%;
+}
+
+.section-heading {
+    margin-bottom: 1.5rem;
+}
+
+.section-heading h2,
+.about-section h2 {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    margin: 0.25rem 0;
+}
+
+.section-description {
+    color: #78716c;
+}
+
+/* Food Categories: Flexbox */
+.category-list {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.category-item {
+    flex: 1 1 7rem;
+    text-align: center;
+    background: white;
+    border: 1px solid #f1e5dc;
+    border-radius: 0.9rem;
+    padding: 1rem 0.5rem;
+}
+
+.category-item span {
+    font-size: 2rem;
+}
+
+.category-item p {
+    font-weight: 700;
+    margin-top: 0.3rem;
+}
+
+/* Restaurant Listing: CSS Grid */
+.restaurant-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+/* Restaurant Cards */
+.restaurant-card {
+    container-type: inline-size;
+    background: white;
+    border: 1px solid #f0e6df;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(60, 35, 20, 0.06);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+/* Hover Effect */
+.restaurant-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(60, 35, 20, 0.13);
+}
+
+.restaurant-image {
+    min-height: 10rem;
+    display: grid;
+    place-items: center;
+    font-size: 5rem;
+}
+
+/* Restaurant Backgrounds */
+.image-one {
+    background: #ffe1c7;
+}
+
+.image-two {
+    background: #ffe8a8;
+}
+
+.image-three {
+    background: #f8d9bd;
+}
+
+.image-four {
+    background: #d9eee9;
+}
+
+.image-five {
+    background: #e1edcf;
+}
+
+.image-six {
+    background: #f7dce7;
+}
+
+/* Card Content */
+.card-content {
+    padding: 1rem;
+}
+
+.card-title-row,
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-title-row h3 {
+    font-size: 1.1rem;
+}
+
+.rating {
+    color: #237a42;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.card-content > p {
+    color: #78716c;
+    font-size: 0.9rem;
+    margin: 0.35rem 0 1rem;
+}
+
+.card-bottom {
+    border-top: 1px solid #eee7e1;
+    padding-top: 0.7rem;
+    color: #57534e;
+    font-size: 0.85rem;
+}
+
+/* Container Query */
+@container (max-width: 280px) {
+    .card-title-row,
+    .card-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* About Section */
+.about-section {
+    text-align: center;
+    padding: 3rem 6%;
+    background: #ffeddd;
+}
+
+.about-section p {
+    color: #57534e;
+    margin-top: 0.5rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1.2rem;
+    background: #292524;
+    color: white;
+}
+
+/* Tablet Layout */
+@media (min-width: 600px) {
+    .restaurant-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-art {
+        width: 16rem;
+    }
+}
+
+/* Desktop Layout */
+@media (min-width: 900px) {
+    .restaurant-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .section {
+        padding-left: 8%;
+        padding-right: 8%;
+    }
+}
+
+/* Mobile Layout */
+@media (max-width: 599px) {
+    .site-header {
+        flex-direction: column;
+        padding: 0.8rem 1rem;
+    }
+
+    .navigation {
+        gap: 0.8rem;
+    }
+
+    .header-button {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 3rem 1.2rem;
+    }
+
+    .hero-art {
+        width: 10rem;
+        font-size: 5rem;
+    }
+
+    .section {
+        padding: 2.5rem 1rem;
+    }
+}
